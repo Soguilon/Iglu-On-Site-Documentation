@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGLÚ — On-Site Documentation | Development of a Web-Based Multi-Branch Store Management Information System</title>
+<meta name="description" content="Academic documentation of the on-site visit conducted at IGLÚ, Salapungan, Angeles City, Pampanga, for the proposed IgluHub Management Information System research.">
+<link rel="icon" type="image/x-icon" href="assets/iglu.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ==========================================================================
+   IGLÚ — On-Site Visit Documentation
+   Theme reused from the original IGLÚ application: cyan / blue / deep-blue /
+   white glassmorphism + flat design. Light mode only — no dark mode, no
+   theme switcher, per project requirements.
+   ========================================================================== */
+:root{
+  --cyan: #22d3ee;
+  --cyan-deep: #06b6d4;
+  --blue: #3b82f6;
+  --blue-deep: #1e3a8a;
+  --white: #ffffff;
+
+  --bg-grad-1: #eafcff;
+  --bg-grad-2: #dbeeff;
+  --surface: rgba(255,255,255,0.72);
+  --surface-strong: rgba(255,255,255,0.92);
+  --surface-border: rgba(255,255,255,0.65);
+  --text-main: #0b2540;
+  --text-muted: #4b6379;
+  --shadow: 0 8px 32px rgba(20,60,100,0.12);
+
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --blur: 16px;
+
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --nav-h: 68px;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; scroll-padding-top: calc(var(--nav-h) + 14px); overflow-x:hidden; }
+html,body{ height:100%; }
+body{
+  font-family: var(--font);
+  color: var(--text-main);
+  background:
+    radial-gradient(1200px 800px at 10% -10%, var(--bg-grad-2), transparent),
+    radial-gradient(1200px 800px at 110% 10%, var(--bg-grad-2), transparent),
+    linear-gradient(160deg, var(--bg-grad-1), var(--bg-grad-2));
+  min-height:100vh;
+  line-height:1.6;
+}
+img{ max-width:100%; display:block; }
+a{ color: var(--blue-deep); }
+button{ font-family:inherit; cursor:pointer; }
+.container{ max-width:1180px; margin:0 auto; padding:0 24px; }
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+}
+
+/* ---------- Glass surface base ---------- */
+.glass{
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Skip link ---------- */
+.skip-link{
+  position:absolute; left:-9999px; top:auto;
+  background: var(--blue-deep); color:#fff; padding:10px 16px; border-radius: 0 0 10px 0;
+  z-index:1000; font-weight:700;
+}
+.skip-link:focus{ left:0; top:0; }
+
+/* ---------- Top nav ---------- */
+.topnav{
+  position: sticky; top:0; z-index:500;
+  height: var(--nav-h);
+  display:flex; align-items:center;
+  background: var(--surface-strong);
+  border-bottom: 1px solid var(--surface-border);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+}
+.topnav-inner{
+  width:100%; max-width:1180px; margin:0 auto; padding:0 24px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text-main); flex-shrink:0; }
+.brand img{ width:34px; height:34px; object-fit:contain; }
+.brand-name{ font-weight:800; font-size:18px; letter-spacing:0.5px; color: var(--blue-deep); }
+
+.navlinks{ display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+.navlinks a{
+  text-decoration:none; color:var(--text-muted); font-weight:600; font-size:13.5px;
+  padding:8px 10px; border-radius:8px; transition: background .15s, color .15s;
+  white-space:nowrap;
+}
+.navlinks a:hover, .navlinks a:focus-visible{ background: rgba(6,182,212,0.12); color: var(--blue-deep); }
+.navlinks a.active{ background: linear-gradient(135deg, var(--cyan-deep), var(--blue)); color:#fff; }
+
+.nav-toggle{
+  display:none; background: var(--surface-strong); border:1px solid var(--surface-border);
+  border-radius:10px; width:40px; height:40px; align-items:center; justify-content:center;
+  font-size:18px; color:var(--blue-deep); flex-shrink:0;
+}
+
+@media (max-width: 980px){
+  .navlinks{
+    position:fixed; top: var(--nav-h); left:0; right:0;
+    flex-direction:column; align-items:stretch; gap:2px;
+    background: var(--surface-strong); backdrop-filter: blur(var(--blur));
+    border-bottom:1px solid var(--surface-border);
+    padding:10px 16px 18px; max-height: calc(100vh - var(--nav-h));
+    overflow-y:auto;
+    transform: translateY(-120%); opacity:0; pointer-events:none;
+    transition: transform .25s ease, opacity .25s ease;
+  }
+  .navlinks.open{ transform: translateY(0); opacity:1; pointer-events:auto; }
+  .navlinks a{ padding:12px 10px; }
+  .nav-toggle{ display:flex; }
+}
+
+/* ---------- Header ---------- */
+.header{ padding: 56px 0 44px; }
+.header-grid{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:18px; }
+.header-logo{ width:84px; height:84px; object-fit:contain; }
+.badge{
+  display:inline-flex; align-items:center; gap:8px;
+  background: var(--surface-strong); border:1px solid var(--surface-border);
+  padding:7px 14px; border-radius:999px; font-size:12.5px; font-weight:700;
+  color: var(--blue-deep); letter-spacing:0.3px;
+}
+.badge i{ color: var(--cyan-deep); }
+.header h1{ font-size: clamp(26px, 4vw, 40px); font-weight:800; color: var(--blue-deep); max-width:880px; }
+.header .subtitle{ font-size:15px; color: var(--text-muted); max-width:640px; }
+.research-title-card{
+  margin-top:10px; padding:20px 26px; max-width:820px;
+}
+.research-title-card .label{ font-size:11.5px; text-transform:uppercase; letter-spacing:1.2px; font-weight:700; color: var(--cyan-deep); margin-bottom:6px; }
+.research-title-card .title{ font-size: clamp(17px,2.4vw,21px); font-weight:800; color: var(--text-main); line-height:1.4; }
+
+/* ---------- Section shell ---------- */
+.section{ padding: 50px 0; scroll-margin-top: calc(var(--nav-h) + 14px); }
+.section-head{ margin-bottom: 26px; display:flex; flex-direction:column; gap:8px; }
+.section-num{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:34px; height:34px; border-radius:10px;
+  background: linear-gradient(135deg, var(--cyan-deep), var(--blue)); color:#fff;
+  font-weight:800; font-size:14px; flex-shrink:0;
+}
+.section-title-row{ display:flex; align-items:center; gap:12px; }
+.section h2{ font-size: clamp(21px, 3vw, 27px); font-weight:800; color: var(--blue-deep); }
+.section-desc{ color: var(--text-muted); font-size:14.5px; max-width:760px; }
+.section-intro{ font-size:14.5px; color:var(--text-main); max-width:820px; padding:16px 18px; margin-top:4px; }
+
+/* ---------- Cards / panels ---------- */
+.card{ padding:20px; }
+.panel{ padding:20px 22px; }
+.panel h3{ font-size:14.5px; font-weight:800; color: var(--blue-deep); margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+.panel h3 i{ color: var(--cyan-deep); }
+.panel ul{ list-style:none; display:flex; flex-direction:column; gap:8px; }
+.panel ul li{ font-size:13.5px; color: var(--text-main); padding-left:22px; position:relative; }
+.panel ul li::before{ content:"\f00c"; font-family:"Font Awesome 6 Free"; font-weight:900; color: var(--success); position:absolute; left:0; top:1px; font-size:11px; }
+.panel.questions ul li::before{ content:"\3f"; font-family: var(--font); font-weight:800; color: var(--blue); }
+.two-col{ display:grid; grid-template-columns: 1.3fr 1fr; gap:20px; align-items:start; }
+@media (max-width: 860px){ .two-col{ grid-template-columns:1fr; } }
+
+.note{
+  font-size:13px; padding:12px 14px; border-radius: var(--radius-sm);
+  background: rgba(217,119,6,0.09); border:1px solid rgba(217,119,6,0.25); color:#7c4a06;
+  display:flex; gap:10px; align-items:flex-start;
+}
+.note i{ margin-top:2px; }
+.note.privacy{ background: rgba(220,38,38,0.07); border-color: rgba(220,38,38,0.22); color:#8a1f1f; }
+
+/* ---------- Business profile (Section 1) ---------- */
+.exterior-grid{ display:grid; grid-template-columns: 1.3fr 1fr; gap:24px; align-items:stretch; }
+@media (max-width: 860px){ .exterior-grid{ grid-template-columns:1fr; } }
+.profile-card{ padding:26px; display:flex; flex-direction:column; gap:14px; justify-content:center; }
+.profile-card .biz-name{ font-size:24px; font-weight:800; color: var(--blue-deep); }
+.profile-card .tagline{ font-style:italic; color: var(--cyan-deep); font-weight:700; font-size:14px; }
+.profile-row{ display:flex; gap:10px; align-items:flex-start; font-size:13.5px; color: var(--text-main); }
+.profile-row i{ width:18px; color: var(--cyan-deep); margin-top:3px; flex-shrink:0; }
+.social-row{ display:flex; gap:10px; margin-top:4px; flex-wrap:wrap; }
+.social-btn{
+  display:inline-flex; align-items:center; gap:8px; text-decoration:none;
+  background: var(--surface-strong); border:1px solid var(--surface-border);
+  padding:9px 14px; border-radius: var(--radius-sm); font-weight:700; font-size:13px; color: var(--blue-deep);
+  transition: box-shadow .15s, transform .12s;
+}
+.social-btn:hover{ box-shadow: 0 6px 18px rgba(6,182,212,0.25); transform: translateY(-1px); }
+.social-btn i{ color: var(--cyan-deep); }
+
+/* ---------- Media: images / galleries ---------- */
+.media-figure{ display:flex; flex-direction:column; gap:10px; }
+.media-frame{
+  position:relative; width:100%; overflow:hidden; border-radius: var(--radius-md);
+  background: var(--surface-strong); border:1px solid var(--surface-border);
+  aspect-ratio: 16/10;
+}
+.media-frame.tall{ aspect-ratio: 4/3; }
+.media-frame img{ width:100%; height:100%; object-fit:cover; }
+.media-frame.doc img{ object-fit:contain; background:#f3f8fb; }
+.media-frame button.zoom-trigger{
+  all:unset; position:absolute; inset:0; cursor:zoom-in; display:block;
+}
+.media-frame button.zoom-trigger:focus-visible{ outline:3px solid var(--cyan-deep); outline-offset:-3px; }
+.zoom-hint{
+  position:absolute; right:10px; bottom:10px; background: rgba(11,37,64,0.68); color:#fff;
+  font-size:11px; padding:5px 9px; border-radius:999px; display:flex; align-items:center; gap:5px;
+  pointer-events:none;
+}
+
+.placeholder{
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:8px; text-align:center; padding:18px;
+  background: repeating-linear-gradient(135deg, rgba(6,182,212,0.07), rgba(6,182,212,0.07) 10px, rgba(59,130,246,0.07) 10px, rgba(59,130,246,0.07) 20px);
+  color: var(--text-muted);
+}
+.placeholder i{ font-size:26px; color: var(--cyan-deep); }
+.placeholder .ph-filename{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:11.5px; background: var(--surface-strong); padding:4px 8px; border-radius:6px; border:1px solid var(--surface-border); color: var(--blue-deep); word-break:break-all; }
+.placeholder .ph-instruction{ font-size:11.5px; max-width:240px; }
+
+.caption{ font-size:13px; color: var(--text-main); font-weight:600; }
+.caption .cap-label{ color: var(--cyan-deep); font-weight:800; margin-right:4px; }
+.desc{ font-size:12.5px; color: var(--text-muted); }
+
+.gallery{ display:grid; gap:18px; }
+.gallery.cols-2{ grid-template-columns: repeat(2, 1fr); }
+.gallery.cols-4{ grid-template-columns: repeat(4, 1fr); }
+.gallery.cols-5{ grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 960px){
+  .gallery.cols-4{ grid-template-columns: repeat(2,1fr); }
+  .gallery.cols-5{ grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 620px){
+  .gallery.cols-2, .gallery.cols-4, .gallery.cols-5{ grid-template-columns: 1fr; }
+}
+
+/* ---------- Video ---------- */
+.video-wrap{
+  position:relative; width:100%; border-radius: var(--radius-md); overflow:hidden;
+  background:#0b2540; border:1px solid var(--surface-border); aspect-ratio:16/9;
+}
+.video-wrap video{ width:100%; height:100%; object-fit:cover; background:#0b2540; }
+.video-wrap .placeholder{ color:#cfe6f2; }
+.video-wrap .placeholder .ph-filename{ background: rgba(255,255,255,0.1); color:#eafcff; border-color: rgba(255,255,255,0.2); }
+.video-card{ display:flex; flex-direction:column; gap:12px; }
+.video-card h3{ font-size:15px; font-weight:800; color: var(--blue-deep); }
+
+/* ---------- Summary / capability list ---------- */
+.capability-list{ display:grid; grid-template-columns: repeat(2,1fr); gap:12px; margin-top:16px; }
+@media (max-width: 700px){ .capability-list{ grid-template-columns:1fr; } }
+.capability-item{
+  display:flex; gap:10px; align-items:flex-start; padding:13px 14px; border-radius: var(--radius-sm);
+  background: var(--surface-strong); border:1px solid var(--surface-border); font-size:13.5px;
+}
+.capability-item i{ color: var(--cyan-deep); margin-top:2px; }
+.proposed-tag{
+  display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase;
+  background: rgba(59,130,246,0.14); color: var(--blue-deep); padding:3px 9px; border-radius:999px; margin-bottom:14px;
+}
+
+/* ---------- Footer ---------- */
+.footer{ padding: 40px 0 30px; border-top:1px solid var(--surface-border); margin-top:20px; }
+.footer-inner{ display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; }
+.footer-brand{ display:flex; align-items:center; gap:10px; }
+.footer-brand img{ width:28px; height:28px; object-fit:contain; }
+.footer-brand span{ font-weight:800; color: var(--blue-deep); }
+.footer p{ font-size:12.5px; color: var(--text-muted); max-width:640px; }
+.footer .research-title-mini{ font-size:12.5px; font-weight:700; color: var(--text-main); max-width:640px; }
+.back-to-top{
+  display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700;
+  text-decoration:none; color: var(--blue-deep); margin-top:6px;
+}
+
+/* ---------- Lightbox ---------- */
+.lightbox{
+  position:fixed; inset:0; z-index:2000; display:none; align-items:center; justify-content:center;
+  background: rgba(6,20,35,0.88); padding:30px;
+}
+.lightbox.open{ display:flex; }
+.lightbox-inner{ max-width:min(92vw,1100px); max-height:88vh; display:flex; flex-direction:column; gap:12px; align-items:center; }
+.lightbox img{ max-width:100%; max-height:72vh; object-fit:contain; border-radius:12px; background:#fff; }
+.lightbox .lb-caption{ color:#eafcff; font-size:13.5px; text-align:center; max-width:720px; }
+.lightbox-close{
+  position:fixed; top:20px; right:24px; width:44px; height:44px; border-radius:50%;
+  background: rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.3); color:#fff; font-size:18px;
+}
+.lightbox-close:focus-visible, .lightbox img:focus-visible{ outline:3px solid var(--cyan); outline-offset:3px; }
+
+/* ---------- Focus states ---------- */
+a:focus-visible, button:focus-visible, textarea:focus-visible{
+  outline: 3px solid var(--cyan-deep); outline-offset:2px;
+}
+
+/* ---------- Print ---------- */
+@media print{
+  .topnav, .nav-toggle, .lightbox, .zoom-hint, .skip-link{ display:none !important; }
+  body{ background:#fff !important; }
+  .glass, .card, .panel, .profile-card, .research-title-card{
+    background:#fff !important; box-shadow:none !important; backdrop-filter:none !important;
+    border:1px solid #cfd8e0 !important;
+  }
+  .section{ padding:18px 0; page-break-inside: avoid; }
+  .media-frame, .video-wrap{ aspect-ratio:auto; max-height:320px; }
+  .placeholder{ background:#f2f2f2 !important; }
+  a{ color:#0b2540 !important; text-decoration:underline; }
+  .header{ padding:20px 0; }
+}
+
+/* ---------- Refined formal visual system ---------- */
+:root{
+  --cyan:#0ea5b7;
+  --cyan-deep:#087f8c;
+  --blue:#2563a6;
+  --blue-deep:#173653;
+  --bg-grad-1:#f5f8fc;
+  --bg-grad-2:#eaf1f8;
+  --surface:rgba(255,255,255,.88);
+  --surface-strong:rgba(255,255,255,.97);
+  --surface-border:rgba(148,163,184,.28);
+  --text-main:#1e293b;
+  --text-muted:#64748b;
+  --shadow:0 10px 28px rgba(23,54,83,.075);
+  --radius-lg:18px;
+  --radius-md:13px;
+  --radius-sm:9px;
+  --blur:14px;
+  --nav-h:72px;
+}
+body{
+  background:
+    radial-gradient(900px 520px at 0% 0%,rgba(14,165,183,.075),transparent 70%),
+    linear-gradient(160deg,#f8fafc,#edf3f8);
+}
+.topnav{
+  position:sticky;
+  top:0;
+  z-index:1100;
+  min-height:var(--nav-h);
+  height:auto;
+  background:rgba(255,255,255,.96);
+  border-bottom:1px solid rgba(148,163,184,.25);
+  box-shadow:0 5px 20px rgba(23,54,83,.055);
+}
+.topnav-inner{ min-height:var(--nav-h); }
+.brand-name,.header h1,.research-title-card .title,.section h2,
+.profile-card .biz-name,.panel h3,.footer-brand span{color:var(--blue-deep);}
+.navlinks a.active{background:linear-gradient(135deg,#0e8f9d,#2563a6);}
+.badge,.section-num{box-shadow:0 4px 12px rgba(8,127,140,.12);}
+.glass{
+  background:rgba(255,255,255,.88);
+  border-color:rgba(148,163,184,.25);
+  box-shadow:var(--shadow);
+}
+.card,.panel,.profile-card,.research-title-card{
+  box-shadow:0 8px 24px rgba(23,54,83,.055);
+}
+.section{padding:clamp(34px,5vw,54px) 0;}
+.header{padding:clamp(34px,5vw,56px) 0 34px;}
+.section-head{margin-bottom:22px;}
+.section-desc,.header .subtitle{line-height:1.75;}
+.navlinks a,.social-btn,.back-to-top,.nav-toggle{
+  transition:background-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.navlinks a:hover,.social-btn:hover{transform:translateY(-1px);}
+button:active,.social-btn:active{transform:translateY(0) scale(.985);}
+.nav-toggle{border-color:rgba(148,163,184,.35);}
+@media (max-width:980px){
+  .navlinks{
+    top:var(--nav-h);
+    z-index:1090;
+    background:rgba(255,255,255,.985);
+    border-bottom:1px solid rgba(148,163,184,.3);
+    box-shadow:0 12px 24px rgba(23,54,83,.08);
+  }
+}
+@media (max-width:620px){
+  :root{--nav-h:62px;}
+  .topnav-inner{padding:0 16px;gap:10px;}
+  .brand-name{font-size:16px;}
+  .brand img{width:30px;height:30px;}
+  .container{padding:0 16px;}
+  .header-logo{width:68px;height:68px;}
+  .research-title-card{padding:18px;}
+  .card,.panel,.profile-card{padding:17px;}
+  .section-title-row{align-items:flex-start;gap:10px;}
+  .section-num{width:30px;height:30px;border-radius:9px;}
+}
+
+/* Media should preserve each source's actual proportions and full content. */
+.media-frame{
+  aspect-ratio:auto;
+  height:auto;
+  min-height:160px;
+  overflow:hidden;
+  background:#f8fafc;
+}
+.media-frame img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:none;
+  object-fit:contain;
+}
+.media-frame.doc img{object-fit:contain;background:#f8fafc;}
+.media-frame:has(img[src]){min-height:0;}
+.media-frame .placeholder{min-height:180px;}
+.video-wrap{
+  aspect-ratio:auto;
+  height:auto;
+  min-height:0;
+  background:#0f172a;
+}
+.video-wrap video{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:none;
+  object-fit:contain;
+  background:#0f172a;
+}
+.video-wrap .placeholder{min-height:200px;}
+/* Restrained entrance motion; content remains visible if scripting is unavailable. */
+@keyframes softRiseIn{
+  from{opacity:0;transform:translateY(10px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.js-motion .section-head,
+.js-motion .section-intro,
+.js-motion .profile-card,
+.js-motion .media-figure,
+.js-motion .capability-item{
+  animation:softRiseIn .48s ease both;
+}
+@media (prefers-reduced-motion:reduce){
+  .js-motion .section-head,.js-motion .section-intro,.js-motion .profile-card,
+  .js-motion .media-figure,.js-motion .capability-item{animation:none!important;}
+}
+
+
+/* ==========================================================================
+   IGLÚ editorial refinement — Flamingoals-inspired, original palette retained
+   Visual layer only: existing selectors, IDs, content and behavior remain intact.
+   ========================================================================== */
+:root{
+  --font: "Times New Roman", Times, serif;
+  --nav-h: 72px;
+  --editorial-shadow: 0 14px 38px rgba(20,60,100,.10), inset 0 1px 0 rgba(255,255,255,.72);
+}
+html{scroll-padding-top:calc(var(--nav-h) + 20px)}
+body{padding-top:var(--nav-h)}
+.topnav{
+  position:fixed; inset:0 0 auto 0; height:var(--nav-h);
+  background:rgba(255,255,255,.88);
+  border-bottom:1px solid rgba(6,182,212,.16);
+  box-shadow:0 5px 24px rgba(20,60,100,.07);
+}
+.topnav-inner{max-width:1180px}
+.brand-name{font-family:var(--font);font-size:20px;letter-spacing:.035em}
+.navlinks{gap:6px}
+.navlinks a{
+  border-radius:999px;padding:9px 13px;font-family:var(--font);
+  font-size:14px;transition:background .25s,color .25s,transform .25s;
+}
+.navlinks a:hover,.navlinks a:focus-visible{transform:translateY(-1px)}
+.nav-toggle{width:44px;height:44px;border-radius:999px}
+.header{padding:clamp(52px,7vw,88px) 0 clamp(42px,5vw,64px)}
+.header-grid{gap:20px}
+.header-logo{width:92px;height:92px;filter:drop-shadow(0 8px 12px rgba(20,60,100,.10))}
+.header h1,.section h2,.profile-card .biz-name,.research-title-card .title{
+  font-family:var(--font);font-weight:700;letter-spacing:-.018em;
+}
+.header h1{line-height:1.12}
+.header .subtitle{font-size:16px;line-height:1.7}
+.badge{padding:8px 16px;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.research-title-card{
+  margin-top:14px;padding:clamp(22px,3vw,34px);border-radius:24px;
+  box-shadow:var(--editorial-shadow);
+}
+.research-title-card .label{letter-spacing:.16em}
+.section{
+  padding:clamp(44px,6vw,76px) 0;
+  scroll-margin-top:calc(var(--nav-h) + 18px);
+}
+.section:nth-of-type(even){position:relative}
+.section-head{gap:12px;margin-bottom:32px}
+.section-title-row{gap:15px}
+.section-num{width:38px;height:38px;border-radius:12px;box-shadow:0 5px 14px rgba(6,182,212,.16)}
+.section h2{font-size:clamp(24px,3vw,32px);line-height:1.16}
+.section-head:after{
+  content:"";display:block;width:76px;height:3px;border-radius:4px;
+  margin-top:7px;background:linear-gradient(90deg,var(--cyan-deep),var(--blue));
+}
+.section-desc{font-size:15px;line-height:1.7}
+.section-intro{font-size:15px;line-height:1.75;padding:20px 22px;border-radius:18px}
+.glass{
+  border:1px solid rgba(255,255,255,.78);
+  box-shadow:var(--editorial-shadow);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+.card,.panel,.profile-card{
+  border-radius:22px;
+  box-shadow:0 12px 30px rgba(20,60,100,.085),inset 0 1px 0 rgba(255,255,255,.8);
+  border:1px solid rgba(255,255,255,.78);
+}
+.card,.panel{padding:clamp(20px,2.4vw,28px)}
+.panel h3{font-family:var(--font);font-size:17px}
+.profile-card{padding:clamp(24px,3vw,34px)}
+.profile-card .biz-name{font-size:clamp(25px,3vw,32px)}
+.profile-row,.panel ul li{font-size:15px;line-height:1.7}
+.social-btn,.badge,.navlinks a,.section-num{transition:all .25s ease}
+.social-btn{
+  min-height:44px;border-radius:999px;padding:10px 17px;
+  box-shadow:0 4px 12px rgba(20,60,100,.06),inset 0 1px 0 rgba(255,255,255,.85);
+}
+.social-btn:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(6,182,212,.16)}
+.media-frame{border-radius:18px;box-shadow:0 10px 26px rgba(20,60,100,.10)}
+.caption{font-size:14px;line-height:1.6}
+.desc{font-size:13px;line-height:1.65}
+.note{border-radius:14px;line-height:1.65;padding:15px 17px}
+.footer{padding:42px 0}
+.footer-inner{border-radius:24px;padding:clamp(24px,4vw,40px);background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);box-shadow:var(--editorial-shadow)}
+.footer-brand span{font-family:var(--font);font-size:24px}
+.back-to-top{min-height:44px;border-radius:999px;padding:10px 17px}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--blue-deep);outline-offset:3px;
+}
+.nav-toggle:focus-visible{outline-offset:3px}
+@media(max-width:980px){
+  .navlinks{top:var(--nav-h);max-height:calc(100vh - var(--nav-h));padding:14px 20px 20px}
+  .navlinks a{padding:13px 15px}
+}
+@media(max-width:640px){
+  .container{padding-left:18px;padding-right:18px}
+  .header{padding-top:42px}
+  .header-logo{width:76px;height:76px}
+  .section-title-row{align-items:flex-start}
+  .section-num{width:34px;height:34px}
+  .section h2{font-size:24px}
+  .gallery.cols-2,.gallery.cols-4,.gallery.cols-5{grid-template-columns:1fr}
+  .profile-card{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+
+
+
+/* ---------- Flamingoals-inspired persistent sidebar navigation ---------- */
+:root { --sidebar-w: 272px; }
+html { scroll-padding-top: 22px; }
+.topnav {
+  position: fixed; inset: 0 auto 0 0; width: var(--sidebar-w); height: 100vh;
+  align-items: stretch; border-bottom: 0; border-right: 1px solid var(--surface-border);
+  box-shadow: 8px 0 32px rgba(20,60,100,.08); overflow: hidden;
+}
+.topnav-inner {
+  width: 100%; max-width: none; height: 100%; margin: 0; padding: 26px 18px;
+  display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+  gap: 18px;
+}
+.brand { padding: 4px 8px 18px; border-bottom: 1px solid rgba(6,182,212,.16); }
+.brand img { width: 42px; height: 42px; }
+.brand-name { font-size: 21px; }
+.sidebar-caption {
+  padding: 0 10px; color: var(--text-muted); font-size: 10px; font-weight: 800;
+  letter-spacing: 1.45px;
+}
+.navlinks {
+  display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap;
+  gap: 6px; overflow-y: auto; padding: 2px 0 16px;
+}
+.navlinks a {
+  display: flex; align-items: center; min-height: 44px; padding: 11px 13px;
+  border-radius: 12px; white-space: normal; line-height: 1.35;
+}
+.navlinks a.active {
+  background: linear-gradient(115deg, var(--cyan-deep), var(--blue));
+  color: #fff; box-shadow: 0 7px 18px rgba(6,182,212,.20);
+}
+.nav-toggle { display: none; }
+#main { margin-left: var(--sidebar-w); }
+.footer { margin-left: var(--sidebar-w); }
+.sidebar-scrim { display: none; }
+.section { scroll-margin-top: 22px; }
+
+@media (max-width: 900px) {
+  .topnav {
+    width: min( min(86vw, 310px), 310px); transform: translateX(-105%);
+    transition: transform .28s ease; z-index: 700;
+  }
+  .topnav.sidebar-open { transform: translateX(0); }
+  .topnav-inner { padding-top: 76px; }
+  .nav-toggle {
+    display: flex; position: fixed; left: 14px; top: 14px; z-index: 710;
+    width: 46px; height: 46px; border-radius: 13px;
+    background: var(--surface-strong); box-shadow: 0 5px 18px rgba(20,60,100,.15);
+  }
+  .topnav.sidebar-open .nav-toggle { left: auto; right: 14px; top: 14px; }
+  #main, .footer { margin-left: 0; }
+  .sidebar-scrim {
+    display: block; position: fixed; inset: 0; z-index: 690;
+    background: rgba(11,37,64,.32); opacity: 0; pointer-events: none;
+    transition: opacity .25s ease;
+  }
+  .sidebar-scrim.visible { opacity: 1; pointer-events: auto; }
+  .header { padding-top: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topnav, .sidebar-scrim { transition: none; }
+}
+
+
+
+/* ---------- Viewport-aware media sizing ---------- */
+/* Keep complete photos and videos visible without forcing oversized media panels. */
+.media-frame{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  max-height:62vh;
+  min-height:0;
+}
+.media-frame img{
+  display:block;
+  width:100%;
+  height:min(62vh, 560px);
+  max-height:62vh;
+  object-fit:contain;
+  object-position:center;
+}
+.media-frame.doc img{
+  object-fit:contain;
+}
+.media-frame .placeholder{
+  width:100%;
+  min-height:clamp(120px, 28vh, 220px);
+}
+.video-wrap{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  max-height:62vh;
+  min-height:0;
+  aspect-ratio:auto;
+}
+.video-wrap video{
+  display:block;
+  width:100%;
+  height:min(62vh, 560px);
+  max-height:62vh;
+  object-fit:contain;
+  object-position:center;
+}
+.video-wrap .placeholder{
+  width:100%;
+  min-height:clamp(120px, 28vh, 220px);
+}
+.lightbox{
+  padding:clamp(10px, 2vw, 24px);
+}
+.lightbox-inner{
+  max-width:94vw;
+  max-height:94vh;
+}
+.lightbox img{
+  max-width:92vw;
+  max-height:82vh;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+}
+@media (max-width: 700px){
+  .media-frame,
+  .video-wrap{
+    max-height:52vh;
+  }
+  .media-frame img,
+  .video-wrap video{
+    height:52vh;
+    max-height:52vh;
+  }
+  .lightbox img{
+    max-width:94vw;
+    max-height:78vh;
+  }
+}
+@media (max-height: 600px) and (min-width: 701px){
+  .media-frame,
+  .video-wrap{
+    max-height:70vh;
+  }
+  .media-frame img,
+  .video-wrap video{
+    height:70vh;
+    max-height:70vh;
+  }
+}
+
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="topnav" id="siteSidebar">
+  <div class="topnav-inner">
+    <a href="#top" class="brand">
+      <img src="assets/iglulogo.png" alt="IGLÚ logo">
+      <span class="brand-name">IGLÚ</span>
+    </a>
+    <div class="sidebar-caption">ON-SITE DOCUMENTATION</div>
+    <nav class="navlinks" id="navlinks" aria-label="Section navigation">
+      <a href="#overview">Overview</a>
+      <a href="#interior">Store Interior</a>
+      <a href="#sales">Sales Records</a>
+      <a href="#attendance">Employee Attendance</a>
+      <a href="#hierarchy">Organizational Hierarchy</a>
+      <a href="#branch-info">Branch Information</a>
+      <a href="#branch-sales">Branch Sales</a>
+      <a href="#excel">Excel Monitoring</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navlinks" aria-label="Toggle sidebar">
+      <i class="fa-solid fa-bars" id="navToggleIcon" aria-hidden="true"></i>
+    </button>
+  </div>
+</header>
+<div class="sidebar-scrim" id="sidebarScrim" aria-hidden="true"></div>
+
+<main id="main">
+<div id="top"></div>
+
+<!-- ============ HEADER / RESEARCH BANNER ============ -->
+<section class="header">
+  <div class="container header-grid">
+    <img src="assets/iglulogo.png" alt="IGLÚ logo" class="header-logo">
+    <span class="badge"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> MIS Research Documentation</span>
+    <h1>On-Site Visit Documentation</h1>
+    <p class="subtitle">A visual and narrative record of the existing operations and recordkeeping practices observed at IGLÚ, prepared in support of an academic Management Information System (MIS) research proposal.</p>
+    <div class="research-title-card glass">
+      <div class="label">Proposed Research Title</div>
+      <div class="title">“Development of a Web-Based Multi-Branch Store Management Information System for IGLÚ for Sales and Employee Monitoring in Barangay Salapungan, Angeles City”</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 1: BUSINESS EXTERIOR ============ -->
+<section class="section" id="overview">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title-row">
+        <span class="section-num">1</span>
+        <h2>Business Exterior &amp; Profile</h2>
+      </div>
+      <p class="section-desc">Business profile and exterior documentation establishing the identity and location of the main branch visited during the research site visit.</p>
+    </div>
+
+    <div class="exterior-grid">
+      <figure class="media-figure">
+        <div class="media-frame" data-media="image">
+          <img src="assets/images/01-business-exterior.jpeg" alt="Exterior of the IGLÚ main branch, showing the storefront documented during the on-site visit." data-caption="Exterior of the IGLÚ main branch documented during the on-site visit." loading="lazy">
+          <button class="zoom-trigger" aria-label="Enlarge image: IGLÚ business exterior" data-caption="Exterior of the IGLÚ main branch documented during the on-site visit."></button>
+          <span class="zoom-hint"><i class="fa-solid fa-expand" aria-hidden="true"></i> Enlarge</span>
+        </div>
+        <figcaption class="caption" data-editable-caption="ext-caption"><span class="cap-label">Caption:</span> Exterior of the IGLÚ main branch documented during the on-site visit.</figcaption>
+      </figure>
+
+      <div class="profile-card glass">
+        <div class="biz-name">IGLÚ</div>
+        <div class="tagline">“A Taste Of Guilty Pleasure”</div>
+        <div class="profile-row"><i class="fa-solid fa-ice-cream" aria-hidden="true"></i> Self-serve frozen yogurt and ice cream shop</div>
+        <div class="profile-row"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span id="biz-address">Salapungan, Angeles City, Pampanga</span> <em>(main branch)</em></div>
+        <div class="profile-row"><i class="fa-solid fa-clock" aria-hidden="true"></i> Daily, 10:00 AM – 10:00 PM</div>
+        <div class="profile-row"><i class="fa-solid fa-phone" aria-hidden="true"></i> 0968-547-5449</div>
+        <div class="profile-row"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i> Frozen yogurt, ice cream, floats, classic lasagna, fresh buko juice, sago gulaman</div>
+        <div class="social-row">
+          <a class="social-btn" href="https://www.facebook.com/p/IGLU-61556117663096/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i> Facebook</a>
+          <a class="social-btn" href="https://www.instagram.com/reels/DKE22lZycfr/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 2: STORE INTERIOR ============ -->
+<section class="section" id="interior">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title-row">
+        <span class="section-num">2</span>
+        <h2>Interior and Store Environment</h2>
+      </div>
+      <p class="section-desc">Documentation of the customer area, service counter, and overall store environment.</p>
+    </div>
+
+    <div class="gallery cols-2">
+      <figure class="media-figure">
+        <div class="media-frame" data-media="image">
+          <img src="assets/images/02-store-interior-01.jpeg" alt="Interior view of the IGLÚ store showing the customer area and its arrangement." data-caption="Interior view of the store showing the customer area and its arrangement." loading="lazy">
+          <button class="zoom-trigger" aria-label="Enlarge image: store interior view 1" data-caption="Interior view of the store showing the customer area and its arrangement."></button>
+          <span class="zoom-hint"><i class="fa-solid fa-expand" aria-hidden="true"></i> Enlarge</span>
+        </div>
+        <figcaption class="caption"><span class="cap-label">Caption:</span> Interior view of the store showing the customer area and its arrangement.</figcaption>
+      </figure>
+      <figure class="media-figure">
+        <div class="media-frame" data-media="image">
+          <img src="assets/images/03-store-interior-02.jpeg" alt="Additional interior view showing the IGLÚ store environment and service area." data-caption="Additional interior view showing the store environment and service area." loading="lazy">
+          <button class="zoom-trigger" aria-label="Enlarge image: store interior view 2" data-caption="Additional interior view showing the store environment and service area."></button>
+          <span class="zoom-hint"><i class="fa-solid fa-expand" aria-hidden="true"></i> Enlarge</span>
+        </div>
+        <figcaption class="caption"><span class="cap-label">Caption:</span> Additional interior view showing the store environment and service area.</figcaption>
+      </figure>
+    </div>
+
+    <figure class="media-figure" style="margin-top:22px;">
+      <div class="video-wrap">
+        <video data-video-src="assets/videos/01-store-interior.mp4" muted autoplay loop playsinline preload="metadata" aria-label="Video documentation of the IGLÚ store interior and customer service environment."></video>
+      </div>
+      <figcaption class="caption"><span class="cap-label">Caption:</span> Video documentation of the IGLÚ store interior and customer service environment.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ SECTION 3: SALES TRANSACTION / CASHIER ============ -->
+<section class="section" id="sales">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title-row">
+        <span class="section-num">3</span>
+        <h2>Sales Transaction and Cashier Process</h2>
+      </div>
+      <p class="section-desc">Documented process: sales transactions are recorded manually on paper.</p>
+    </div>
+
+    <div class="panel glass section-intro">
+      Paper-based sales documentation is the current process identified for this research. The visit documentation will examine what information is recorded, how the records are stored, who uses them, and how sales information is consolidated for monitoring.
+    </div>
+
+    <div class="gallery cols-4" style="margin-top:22px;">
+      <figure class="media-figure">
+        <div class="media-frame doc" data-media="image">
+          <img src="assets/images/04-sales-paper-records-01.jpeg" alt="Existing paper-based sales records used at IGLÚ." data-caption="Photo 1 — Existing paper-based sales records: Documents the paper-based method used to record sales transactions." loading="lazy">
+          <button class="zoom-trigger" aria-label="Enlarge image: sales paper record 1" data-caption="Photo 1 — Existing paper-based sales records: Documents the paper-based method used to record sales transactions."></button>
+          <span class="zoom-hint"><i class="fa-solid fa-expand" aria-hidden="true"></i> Enlarge</span>
+        </div>
+        <figcaption class="caption"><span class="cap-label">Photo 1 —</span> Existing paper-based sales records</figcaption>
+        <p class="desc">Documents the paper-based method used to record sales transactions.</p>
+      </figure>
+      <figure class="media-figure">
+        <div class="media-frame doc" data-media="image">
+          <img src="assets/images/05-sales-paper-records-02.jpeg" alt="Closer view of a sales entry or transaction documentation at IGLÚ." data-caption="Photo 2 — Sales entry or transaction documentation: Provides a closer view of how sales information is written or recorded on paper, if visible in the photograph." loading="lazy">
+          <button class="zoom-trigger" aria-label="Enlarge image: sales paper record 2" data-caption="Photo 2 — Sales entry or transaction documentation: Provides a closer view of how sales information is written or recorded on paper, if visible in the photograph."></button>
+          <span class="zoom-hint"><i class="fa-solid fa-expand" aria-hidden="true"></i> Enlarge</span>
+        </div>
+        <figcaption class="caption"><span class="cap-label">Photo 2 —</span> Sales entry or transaction documentation</figcaption>
+        <p class="desc">Provides a closer view of how sales information is written or recorded on paper, if visible in the photograph.</p>
+      </figure>
+      <figure class="media-figure">
+        <div class="media-frame doc" data-media="image">
+          <img src="assets/images/06-sales-paper-records-03.jpeg" alt="Organization and storage of sales records at IGLÚ." data-caption="Photo 3 — Sales record organization: Documents how the sales records are kept, arranged, or stored, depending on what is visible." loading="lazy">
+          <button class="zoom-trigger" aria-label="Enlarge image: sales paper record 3" data-caption="Photo 3 — Sales record organization: Documents how the sales records are kept, arranged, or stored, depending on what is visible."></button>
+          <span class="zoom-hint"><i class="fa-solid fa-expand" aria-hidden="true"></i> Enlarge</span>
+        </div>
+        <figcaption class="caption"><span class="cap-label">Photo 3 —</span> Sales record organization</figcaption>
+        <p class="desc">Documents how the sales records are kept, arranged, or stored, depending on what is visible.</p>
+      </figure>
+      <figure class="media-figure">
+        <div class="media-frame doc" data-media="image">
+          <img src="assets/images/07-sales-paper-records-04.jpeg" alt="Additional evidence of the manual sales documentation workflow at IGLÚ." data-caption="Photo 4 — Sales documentation workflow: Provides additional evidence of the existing manual sales documentation process." loading="lazy">
+          <button class="zoom-trigger" aria-label="Enlarge image: sales paper record 4" data-caption="Photo 4 — Sales documentation workflow: Provides additional evidence of the existing manual sales documentation process."></button>
+          <span class="zoom-hint"><i class="fa-solid fa-expand" aria-hidden="true"></i> Enlarge</span>
+        </div>
+        <figcaption class="caption"><span class="cap-label">Photo 4 —</span> Sales documentation workflow</figcaption>
+        <p class="desc">Provides additional evidence of the existing manual sales documentation process.</p>
+      </figure>
+    </div>
+
+    <div class="panel glass" style="margin-top:22px;">
+      <h3><i class="fa-solid fa-lightbulb"></i> Why This Matters for the Proposed MIS</h3>
+      <span class="proposed-tag">Proposed benefits — not proven outcomes</span>
+      <ul>
+        <li>Centralized recording of sales transactions.</li>
+        <li>Easier retrieval of historical sales information.</li>
+        <li>More consistent sales reporting.</li>
+        <li>Support for authorized branch-level monitoring.</li>
+        <li>Reduced dependence on manually consolidating separate records.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 4: EMPLOYEE ATTENDANCE ============ -->
+<section class="section" id="attendance">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title-row">
+        <span class="section-num">4</span>
+        <h2>Employee Attendance Process</h2>
+      </div>
+      <p class="section-desc">Documented process: employee attendance is recorded manually on paper.</p>
+    </div>
+
+    <div class="panel glass section-intro">
+      The existing attendance process is documented to understand how employee attendance information is recorded, maintained, retrieved, and used by authorized personnel. The proposed IgluHub system may provide a centralized method for maintaining attendance records and preparing attendance reports.
+    </div>
+
+    <div class="gallery cols-5" style="margin-top:22px;" id="attendance-gallery"></div>
+
+    <div class="panel glass questions" style="margin-top:22px;">
+      <h3><i class="fa-solid fa-circle-question"></i> Questions to Verify</h3>
+      <ul>
+        <li>What employee attendance information is recorded?</li>
+        <li>Who records and checks attendance?</li>
+        <li>How are records organized and stored?</li>
+        <li>How are attendance records retrieved when needed?</li>
+        <li>How is attendance information consolidated across branches?</li>
+        <li>What difficulties, if any, do staff or management experience with the existing process?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 5: ORGANIZATIONAL HIERARCHY ============ -->
+<section class="section" id="hierarchy">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title-row">
+        <span class="section-num">5</span>
+        <h2>Organizational Hierarchy</h2>
+      </div>
+      <p class="section-desc">The reporting structure and business positions observed during the visit.</p>
+    </div>
+
+    <figure class="media-figure">
+      <div class="media-frame doc tall" data-media="image">
+        <img src="assets/images/13-organizational-hierarchy.jpeg" alt="Organizational hierarchy chart showing IGLÚ business positions and reporting relationships." data-caption="Organizational hierarchy showing the business positions and reporting relationships, as documented during the visit." loading="lazy">
+        <button class="zoom-trigger" aria-label="Enlarge image: organizational hierarchy" data-caption="Organizational hierarchy showing the business positions and reporting relationships, as documented during the visit."></button>
+        <span class="zoom-hint"><i class="fa-solid fa-expand" aria-hidden="true"></i> Enlarge</span>
+      </div>
+      <figcaption class="caption"><span class="cap-label">Caption:</span> Organizational hierarchy showing the business positions and reporting relationships, as documented during the visit.</figcaption>
+    </figure>
+
+    <div class="panel glass section-intro" style="margin-top:20px;">
+      Understanding the organizational hierarchy helps identify which roles are responsible for recording, reviewing, approving, and using sales and attendance information. This can inform the proposed system's user roles and access permissions.
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 6: BRANCH INFORMATION MANAGEMENT ============ -->
+<section class="section" id="branch-info">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title-row">
+        <span class="section-num">6</span>
+        <h2>Branch Information Management</h2>
+      </div>
+      <p class="section-desc">How branch-related information is currently maintained and managed.</p>
+    </div>
+
+    <figure class="media-figure">
+      <div class="video-wrap">
+        <video data-video-src="assets/videos/02-branch-information-management.mp4" muted autoplay loop playsinline preload="metadata" aria-label="Video documentation of the existing branch information management process."></video>
+      </div>
+      <figcaption class="caption"><span class="cap-label">Caption:</span> Video documentation of the existing branch information management process.</figcaption>
+    </figure>
+
+    <div class="two-col" style="margin-top:22px;">
+      <div class="panel glass section-intro" style="margin-top:0;">
+        This evidence is intended to document how branch-related information is currently maintained, accessed, and updated. The observation should establish which information is tracked, who maintains it, and how the information is made available to authorized personnel.
+      </div>
+      <div class="panel glass questions">
+        <h3><i class="fa-solid fa-circle-question"></i> Details to Verify</h3>
+        <ul>
+          <li>What branch information is recorded?</li>
+          <li>Where is the information stored?</li>
+          <li>Who updates the records?</li>
+          <li>How are changes communicated or shared?</li>
+          <li>Is there a centralized source of branch information?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 7: BRANCH SALES RECORDS ON PAPER ============ -->
+<section class="section" id="branch-sales">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title-row">
+        <span class="section-num">7</span>
+        <h2>Paper-Based Sales Records by Branch</h2>
+      </div>
+      <p class="section-desc">Paper-based sales information maintained at the branch level.</p>
+    </div>
+
+    <figure class="media-figure">
+      <div class="media-frame doc tall" data-media="image">
+        <img src="assets/images/14-branch-sales-paper-records.jpeg" alt="Paper-based sales information maintained for an IGLÚ branch." data-caption="Paper-based sales information maintained for a branch, as documented during the on-site visit." loading="lazy">
+        <button class="zoom-trigger" aria-label="Enlarge image: branch sales paper records" data-caption="Paper-based sales information maintained for a branch, as documented during the on-site visit."></button>
+        <span class="zoom-hint"><i class="fa-solid fa-expand" aria-hidden="true"></i> Enlarge</span>
+      </div>
+      <figcaption class="caption"><span class="cap-label">Caption:</span> Paper-based sales information maintained for a branch, as documented during the on-site visit.</figcaption>
+    </figure>
+
+    <div class="panel glass section-intro" style="margin-top:20px;">
+      This image documents the paper-based sales information associated with a branch. The research will examine how branch sales records are maintained and how the information is consolidated for overall business monitoring.
+    </div>
+
+    <div class="panel glass" style="margin-top:18px;">
+      <h3><i class="fa-solid fa-lightbulb"></i> Proposed MIS Relevance</h3>
+      <span class="proposed-tag">Proposed benefits — not proven outcomes</span>
+      <ul>
+        <li>Centralized branch sales information.</li>
+        <li>Consistent reporting across branches.</li>
+        <li>Easier comparison of branch-level sales.</li>
+        <li>More efficient retrieval of historical records.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 8: EXCEL MONITORING ============ -->
+<section class="section" id="excel">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title-row">
+        <span class="section-num">8</span>
+        <h2>Excel-Based Attendance and Sales Monitoring</h2>
+      </div>
+      <p class="section-desc">Video walkthroughs documenting the structure and use of the existing Excel files.</p>
+    </div>
+
+    <div class="gallery cols-2" style="margin-top:22px;">
+      <div class="panel glass video-card">
+        <h3><i class="fa-solid fa-table-list"></i> Excel-Based Employee Attendance Monitoring</h3>
+        <div class="video-wrap">
+          <video data-video-src="assets/videos/03-excel-attendance-monitoring.mp4" muted autoplay loop playsinline preload="metadata" aria-label="Video walkthrough of the existing Excel file used to monitor employee attendance."></video>
+        </div>
+        <p class="caption"><span class="cap-label">Caption:</span> Video walkthrough of the existing Excel file used to monitor employee attendance.</p>
+        <p class="desc">This video is intended to document the structure of the existing attendance spreadsheet, including the information it contains and how the information is arranged. The description must be revised to reflect what is actually visible in the recording.</p>
+        <div class="panel glass" style="padding:14px 16px;">
+          <h3 style="margin-bottom:6px;"><i class="fa-solid fa-flask"></i> Research Significance</h3>
+          <p class="desc">Documenting the existing spreadsheet helps determine which attendance fields are maintained, how information is organized, and whether a centralized system could support the required monitoring and reporting.</p>
+        </div>
+      </div>
+
+      <div class="panel glass video-card">
+        <h3><i class="fa-solid fa-table-list"></i> Excel-Based Sales Monitoring</h3>
+        <div class="video-wrap">
+          <video data-video-src="assets/videos/04-excel-sales-monitoring.mp4" muted autoplay loop playsinline preload="metadata" aria-label="Video walkthrough of the existing Excel file used to monitor sales."></video>
+        </div>
+        <p class="caption"><span class="cap-label">Caption:</span> Video walkthrough of the existing Excel file used to monitor sales.</p>
+        <p class="desc">This video is intended to document the structure of the existing sales spreadsheet and the way sales information is arranged for monitoring. The description must be revised to reflect the actual file contents and workflow shown in the recording.</p>
+        <div class="panel glass" style="padding:14px 16px;">
+          <h3 style="margin-bottom:6px;"><i class="fa-solid fa-flask"></i> Research Significance</h3>
+          <p class="desc">Documenting the existing spreadsheet helps determine what sales information is recorded, how branch information is organized, and how the business uses the spreadsheet for reporting and monitoring.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL ACADEMIC SUMMARY ============ -->
+<section class="section" id="summary">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title-row">
+        <span class="section-num"><i class="fa-solid fa-graduation-cap" aria-hidden="true" style="font-size:14px;"></i></span>
+        <h2>Relevance to the Proposed IgluHub Management Information System</h2>
+      </div>
+    </div>
+
+    <div class="panel glass section-intro" style="margin-top:0;">
+      The documentation presents the current recordkeeping methods identified for IGLÚ, including paper-based sales transactions, paper-based employee attendance, branch-related information, and Excel-based monitoring. Reviewing these processes can help establish the business's actual information requirements and identify areas where centralized recordkeeping may be beneficial. The final system requirements should be based on verified observations, consultation with management, and the documented workflow.
+    </div>
+
+    <div class="panel glass" style="margin-top:18px;">
+      <span class="proposed-tag">Proposed capabilities — not existing features or confirmed requirements</span>
+      <div class="capability-list">
+        <div class="capability-item"><i class="fa-solid fa-receipt" aria-hidden="true"></i> Centralized sales transaction records.</div>
+        <div class="capability-item"><i class="fa-solid fa-user-clock" aria-hidden="true"></i> Employee attendance monitoring.</div>
+        <div class="capability-item"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Branch-level sales monitoring.</div>
+        <div class="capability-item"><i class="fa-solid fa-building" aria-hidden="true"></i> Organized branch information.</div>
+        <div class="capability-item"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> Reporting for authorized management users.</div>
+        <div class="capability-item"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> Role-based access to business records.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="assets/iglulogo.png" alt="IGLÚ logo">
+      <span>IGLÚ</span>
+    </div>
+    <p>On-Site Visit Documentation</p>
+    <p class="research-title-mini">“IgluHub: A Multi-Branch Store Management Information System for Employee and Sales Monitoring in Salapungan, Angeles City”</p>
+    <p>Prepared for academic MIS research.</p>
+    <a href="#top" class="back-to-top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image viewer">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close enlarged image viewer"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  <div class="lightbox-inner">
+    <img id="lightboxImg" src="" alt="">
+    <p class="lb-caption" id="lightboxCaption"></p>
+  </div>
+</div>
+
+<script>
+/* ==========================================================================
+   IGLÚ On-Site Visit Documentation — behavior script
+   Plain JavaScript only. No frameworks, no backend.
+   ========================================================================== */
+(function(){
+  "use strict";
+
+  /* ---------- Central captions / media data object ----------
+     Edit captions here OR directly in the HTML figcaption elements.
+     This object only drives the attendance gallery (built dynamically)
+     and the lightbox caption fallback; all other captions live inline
+     in the HTML for straightforward manual editing. */
+  var attendanceImages = [
+    { src: "assets/images/08-attendance-paper-records-01.jpeg", caption: "Overview of the paper-based employee attendance records.", alt: "Overview of the paper-based employee attendance records at IGLÚ." },
+    { src: "assets/images/09-attendance-paper-records-02.jpeg", caption: "Closer view of the attendance recording format, if visible.", alt: "Closer view of the attendance recording format used at IGLÚ." },
+    { src: "assets/images/10-attendance-paper-records-03.jpeg", caption: "Additional documentation of the existing attendance records.", alt: "Additional documentation of the existing employee attendance records." },
+    { src: "assets/images/11-attendance-paper-records-04.jpeg", caption: "Documentation of how attendance records are organized or maintained, if visible.", alt: "Documentation of how attendance records are organized or maintained at IGLÚ." },
+    { src: "assets/images/12-attendance-paper-records-05.jpeg", caption: "Additional evidence of the manual attendance process.", alt: "Additional evidence of the manual employee attendance process at IGLÚ." }
+  ];
+
+  function buildAttendanceGallery(){
+    var wrap = document.getElementById("attendance-gallery");
+    if (!wrap) return;
+    attendanceImages.forEach(function(item){
+      var fig = document.createElement("figure");
+      fig.className = "media-figure";
+
+      var frame = document.createElement("div");
+      frame.className = "media-frame doc";
+      frame.dataset.media = "image";
+
+      var img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.alt;
+      img.loading = "lazy";
+      img.dataset.caption = item.caption;
+
+      var btn = document.createElement("button");
+      btn.className = "zoom-trigger";
+      btn.setAttribute("aria-label", "Enlarge image: " + item.alt);
+      btn.dataset.caption = item.caption;
+
+      var hint = document.createElement("span");
+      hint.className = "zoom-hint";
+      hint.innerHTML = '<i class="fa-solid fa-expand" aria-hidden="true"></i> Enlarge';
+
+      frame.appendChild(img);
+      frame.appendChild(btn);
+      frame.appendChild(hint);
+
+      var figcap = document.createElement("figcaption");
+      figcap.className = "caption";
+      figcap.innerHTML = '<span class="cap-label">Caption:</span> ' + item.caption;
+
+      fig.appendChild(frame);
+      fig.appendChild(figcap);
+      wrap.appendChild(fig);
+
+      attachImagePlaceholderHandler(img, frame);
+    });
+  }
+
+  /* ---------- Missing-image placeholder handling ---------- */
+  function attachImagePlaceholderHandler(img, frame){
+    img.addEventListener("error", function(){
+      if (frame.querySelector(".placeholder")) return;
+      img.style.display = "none";
+      var btn = frame.querySelector(".zoom-trigger");
+      if (btn) btn.style.display = "none";
+      var hint = frame.querySelector(".zoom-hint");
+      if (hint) hint.style.display = "none";
+
+      var filename = img.getAttribute("src");
+      var ph = document.createElement("div");
+      ph.className = "placeholder";
+      ph.innerHTML =
+        '<i class="fa-solid fa-image" aria-hidden="true"></i>' +
+        '<span class="ph-filename">' + filename + '</span>' +
+        '<span class="ph-instruction">Replace this file with your actual site-visit photo, keeping the same filename.</span>';
+      frame.appendChild(ph);
+    }, { once:true });
+
+    // If the image already failed before the listener attached (cached state)
+    if (img.complete && img.naturalWidth === 0){
+      img.dispatchEvent(new Event("error"));
+    }
+  }
+
+  function initImagePlaceholders(){
+    document.querySelectorAll(".media-frame[data-media='image'] img").forEach(function(img){
+      var frame = img.closest(".media-frame");
+      attachImagePlaceholderHandler(img, frame);
+    });
+  }
+
+  /* ---------- Missing-video placeholder handling ---------- */
+  function initVideos(){
+    document.querySelectorAll("video[data-video-src]").forEach(function(video){
+      var src = video.dataset.videoSrc;
+      var wrap = video.closest(".video-wrap");
+
+      // Keep the requested presentation locked to muted, looping playback.
+      video.controls = false;
+      video.removeAttribute("controls");
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.setAttribute("muted", "");
+      video.setAttribute("playsinline", "");
+      video.setAttribute("disablepictureinpicture", "");
+
+      video.addEventListener("volumechange", function(){
+        if (!video.muted || video.volume !== 0) {
+          video.muted = true;
+          video.volume = 0;
+        }
+      });
+      video.addEventListener("pause", function(){
+        if (!video.ended && !document.hidden) {
+          var resume = video.play();
+          if (resume && typeof resume.catch === "function") resume.catch(function(){});
+        }
+      });
+
+      function showVideoPlaceholder(){
+        if (wrap.querySelector(".placeholder")) return;
+        video.style.display = "none";
+        var ph = document.createElement("div");
+        ph.className = "placeholder";
+        ph.innerHTML =
+          '<i class="fa-solid fa-video" aria-hidden="true"></i>' +
+          '<span class="ph-filename">' + src + '</span>' +
+          '<span class="ph-instruction">Replace this file with your actual site-visit video, keeping the same filename.</span>';
+        wrap.appendChild(ph);
+      }
+
+      var source = document.createElement("source");
+      source.src = src;
+      source.type = "video/mp4";
+      video.appendChild(source);
+
+      video.addEventListener("error", showVideoPlaceholder, true);
+      video.addEventListener("stalled", function(){ /* network issue, not necessarily missing */ });
+
+      // Try to load; if it fails immediately, the error listener fires.
+      video.load();
+
+      // Attempt autoplay; some browsers block it even though muted. No manual
+      // playback controls are exposed, so failures are handled silently.
+      var playPromise = video.play();
+      if (playPromise !== undefined){
+        playPromise.catch(function(){
+          // Autoplay blocked by browser policy — fail silently, no controls to fall back on.
+        });
+      }
+
+      // Fallback: if after a short delay there's no video dimension, treat as missing.
+      setTimeout(function(){
+        if (video.readyState === 0 && video.networkState === 3){
+          showVideoPlaceholder();
+        }
+      }, 1500);
+    });
+  }
+
+  /* ---------- Lightbox ---------- */
+  function initLightbox(){
+    var lightbox = document.getElementById("lightbox");
+    var lbImg = document.getElementById("lightboxImg");
+    var lbCaption = document.getElementById("lightboxCaption");
+    var closeBtn = document.getElementById("lightboxClose");
+    var lastFocused = null;
+
+    function openLightbox(src, alt, caption){
+      lbImg.src = src;
+      lbImg.alt = alt || "";
+      lbCaption.textContent = caption || "";
+      lightbox.classList.add("open");
+      lastFocused = document.activeElement;
+      closeBtn.focus();
+      document.addEventListener("keydown", onKeydown);
+    }
+    function closeLightbox(){
+      lightbox.classList.remove("open");
+      lbImg.src = "";
+      document.removeEventListener("keydown", onKeydown);
+      if (lastFocused) lastFocused.focus();
+    }
+    function onKeydown(e){
+      if (e.key === "Escape") closeLightbox();
+    }
+
+    document.addEventListener("click", function(e){
+      var trigger = e.target.closest(".zoom-trigger");
+      if (!trigger) return;
+      var frame = trigger.closest(".media-frame");
+      var img = frame ? frame.querySelector("img") : null;
+      if (!img || img.style.display === "none") return; // don't open lightbox for placeholders
+      openLightbox(img.src, img.alt, trigger.dataset.caption || img.dataset.caption || "");
+    });
+
+    closeBtn.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", function(e){
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+
+  /* ---------- Responsive sidebar toggle ---------- */
+  function initNavToggle(){
+    var toggle = document.getElementById("navToggle");
+    var links = document.getElementById("navlinks");
+    var icon = document.getElementById("navToggleIcon");
+    var sidebar = document.getElementById("siteSidebar");
+    var scrim = document.getElementById("sidebarScrim");
+
+    function setOpen(isOpen){
+      sidebar.classList.toggle("sidebar-open", isOpen);
+      scrim.classList.toggle("visible", isOpen);
+      toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      toggle.setAttribute("aria-label", isOpen ? "Close sidebar" : "Open sidebar");
+      icon.className = isOpen ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+    }
+    toggle.addEventListener("click", function(){
+      setOpen(!sidebar.classList.contains("sidebar-open"));
+    });
+    scrim.addEventListener("click", function(){ setOpen(false); });
+    links.querySelectorAll("a").forEach(function(a){
+      a.addEventListener("click", function(){
+        if (window.matchMedia("(max-width: 900px)").matches) setOpen(false);
+      });
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape") setOpen(false);
+    });
+    window.addEventListener("resize", function(){
+      if (!window.matchMedia("(max-width: 900px)").matches) setOpen(false);
+    });
+  }
+
+  /* ---------- Active nav link on scroll ---------- */
+  function initScrollSpy(){
+    var sections = Array.prototype.slice.call(document.querySelectorAll(".section[id]"));
+    var navAnchors = Array.prototype.slice.call(document.querySelectorAll(".navlinks a"));
+    if (!("IntersectionObserver" in window) || sections.length === 0) return;
+
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          var id = entry.target.id;
+          navAnchors.forEach(function(a){
+            a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+          });
+        }
+      });
+    }, { rootMargin: "-40% 0px -50% 0px", threshold: 0 });
+
+    sections.forEach(function(s){ observer.observe(s); });
+  }
+
+  document.addEventListener("DOMContentLoaded", function(){
+    document.body.classList.add("js-motion");
+    buildAttendanceGallery();
+    initImagePlaceholders();
+    initVideos();
+    initLightbox();
+    initNavToggle();
+    initScrollSpy();
+  });
+})();
+</script>
+</body>
+</html>
